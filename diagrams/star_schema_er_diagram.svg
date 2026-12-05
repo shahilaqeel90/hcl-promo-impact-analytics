@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Promotion impact analytics star schema</title>
+  <desc id="description">Fact promo sales joined to date, product, store, and campaign dimensions.</desc>
+  <defs>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #172033; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #526078; }
+      .table-title { font-size: 17px; font-weight: 700; }
+      .field { font-size: 13px; }
+      .key { font-weight: 700; fill: #126b55; }
+      .dimension { fill: #edf5ff; stroke: #5282bd; }
+      .fact { fill: #e9f7f0; stroke: #25815e; }
+      .edge { fill: none; stroke: #65748b; stroke-width: 2; }
+      .card { stroke-width: 2; rx: 10; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text class="title" x="48" y="46">Promotion Impact Analytics - Star Schema</text>
+  <text class="subtitle" x="48" y="72">Dimension primary keys relate to fact foreign keys (one-to-many).</text>
+
+  <path class="edge" d="M350 168 C385 168 390 270 430 285"/>
+  <path class="edge" d="M350 480 C390 480 395 440 430 425"/>
+  <path class="edge" d="M850 145 C815 145 810 285 770 300"/>
+  <path class="edge" d="M850 425 C815 425 810 455 770 470"/>
+
+  <g>
+    <rect class="dimension card" x="50" y="100" width="300" height="165"/>
+    <text class="table-title" x="70" y="130">DIM_DATE</text>
+    <text class="field key" x="70" y="160">DAY_ID (PK)</text>
+    <text class="field" x="70" y="183">CALENDAR_DATE, WEEK_NO, MONTH_NO</text>
+    <text class="field" x="70" y="206">DAY_OF_WEEK, IS_WEEKEND</text>
+  </g>
+
+  <g>
+    <rect class="dimension card" x="50" y="375" width="300" height="210"/>
+    <text class="table-title" x="70" y="405">DIM_PRODUCT</text>
+    <text class="field key" x="70" y="435">PRODUCT_ID (PK)</text>
+    <text class="field" x="70" y="458">MANUFACTURER, DEPARTMENT, BRAND</text>
+    <text class="field" x="70" y="481">COMMODITY_DESC</text>
+    <text class="field" x="70" y="504">SUB_COMMODITY_DESC</text>
+    <text class="field" x="70" y="527">CURR_SIZE_OF_PRODUCT</text>
+  </g>
+
+  <g>
+    <rect class="dimension card" x="850" y="100" width="300" height="125"/>
+    <text class="table-title" x="870" y="130">DIM_STORE</text>
+    <text class="field key" x="870" y="162">STORE_ID (PK)</text>
+  </g>
+
+  <g>
+    <rect class="dimension card" x="850" y="330" width="300" height="190"/>
+    <text class="table-title" x="870" y="360">DIM_CAMPAIGN</text>
+    <text class="field key" x="870" y="390">CAMPAIGN_ID (PK)</text>
+    <text class="field" x="870" y="413">CAMPAIGN_TYPE</text>
+    <text class="field" x="870" y="436">START_DAY, END_DAY</text>
+    <text class="field" x="870" y="459">DURATION_DAYS</text>
+  </g>
+
+  <g>
+    <rect class="fact card" x="430" y="230" width="340" height="350"/>
+    <text class="table-title" x="450" y="260">FACT_PROMO_SALES</text>
+    <text class="field key" x="450" y="290">FACT_ID (PK)</text>
+    <text class="field key" x="450" y="313">DAY_ID, PRODUCT_ID (FK)</text>
+    <text class="field key" x="450" y="336">STORE_ID, PRIMARY_CAMPAIGN_ID (FK)</text>
+    <text class="field" x="450" y="371">UNITS_SOLD, NET_SALES_AMT</text>
+    <text class="field" x="450" y="394">GROSS_SALES_AMT, discount amounts</text>
+    <text class="field" x="450" y="429">IS_ZERO_SALE_DAY, IS_OUTLIER_DAY</text>
+    <text class="field" x="450" y="452">ACTIVE_CAMPAIGN_CNT</text>
+    <text class="field" x="450" y="475">IS_OVERLAPPING_PROMO</text>
+    <text class="field" x="450" y="498">DISCOUNT_PCT, DISCOUNT_FLAG</text>
+    <text class="field" x="450" y="521">PROMO_TIER</text>
+  </g>
+
+  <text class="subtitle" x="48" y="665">The `clean_data` CSV dimensions and Oracle DDL use the same four-dimension model.</text>
+</svg>
