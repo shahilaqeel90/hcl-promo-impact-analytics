@@ -6,9 +6,9 @@ Retail promotion analytics project using Python ETL, an Oracle star schema, and 
 
 * `raw_data/` - Locally downloaded source CSVs; ignored by Git.
 * `clean_data/` - ETL outputs: fact sales and date, product, store, and campaign dimensions.
-* `diagrams/star_schema_er_diagram.svg` - Current four-dimension star schema; the PNG is a legacy Power BI model screenshot.
+* `diagrams/star_schema_er_diagram.svg` - Four-dimension star-schema diagram; the PNG is the current Power BI model view.
 * `docs/` - KPI methodology, data-quality report, and executive insights.
-* `powerbi/Promo_Impact_Dashboard.pbix` - Power BI report.
+* `powerbi/Promo_Impact_Dashboard2.pbix` - Power BI report.
 * `python/etl_pipeline.py` - ETL and feature-generation pipeline.
 * `python/validate_outputs.py` - Offline integrity checks for processed CSVs.
 * `sql/01_ddl.sql` - Oracle table and index definitions.
@@ -60,15 +60,24 @@ The source data is not included, but the processed CSVs are. Validate their row 
 .\.venv\Scripts\python.exe .\python\validate_outputs.py
 ```
 
-## Power BI verification status
+## Run the Streamlit dashboard
 
-`powerbi/Promo_Impact_Dashboard.pbix` was opened in Power BI Desktop. All eight existing visuals were visible without a displayed rendering error: four KPI cards, a monthly sales line chart, a department comparison chart, a promo-tier chart, and a department slicer. This confirms only that the visuals rendered in that inspection; slicer interactions and post-change rendering have not been verified.
+From the project directory, install the pinned dependencies and launch the app:
 
-The included `clean_data/dim_store.csv` has four real `STORE_ID` values (`292`, `343`, `356`, `361`), with no null or duplicate keys; all fact rows match a store key. The file intentionally contains no other store attributes. However, the PBIX Data pane still lists only `dim_campaign`, `dim_date`, `dim_product`, and `fact_promo_sales`. `dim_store` has not been imported, its one-to-many relationship has not been created, and the existing relationships have not been fully verified. No PBIX changes were made or saved.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run .\app.py
+```
 
-The inspected DAX measures define baseline and promo daily sales as averages of `NET_SALES_AMT` filtered respectively to `DISCOUNT_FLAG = 0` or `1`, and both exclude `IS_OUTLIER_DAY = 1`. Uplift is `(Promo Daily Sales - Baseline Daily Sales) / Baseline Daily Sales`. For the processed CSV with outlier days excluded, baseline is `0.184668`, promo sales is `2.675311`, uplift is `1348.7115%`, and promo revenue is `67,787.02`. The report displayed `0.18`, `2.68`, `1358.04%`, and `68K`; the uplift discrepancy remains unexplained, so no DAX calculation was changed.
+The app reads the processed CSV files from `clean_data/`. The `promo_impact_analysis.ipynb` notebook contains the same data joins with additional charts; open it in VS Code or Jupyter and run all cells.
 
-The report's promo-tier chart displayed averages of `3.593516` (High Discount), `2.532745` (Standard Promo), `0.208333` (Overlapping Promo), and `0.200787` (No Promo). The CSV averages with outliers excluded are `3.417545`, `2.494179`, `0.232292`, and `0.184668`; averages including outliers are `3.591966`, `2.532468`, `0.232292`, and `0.201898`. Neither set exactly matches the report, so the chart discrepancy is also unresolved. The department slicer has not been tested; there is no separate promo-tier slicer among the existing eight visuals. Do not treat the Power BI model, KPI reconciliation, or interactions as fully verified.
+## Power BI review status
+
+The current report is `powerbi/Promo_Impact_Dashboard2.pbix`. Its model view contains `dim_campaign`, `dim_date`, `dim_product`, `dim_store`, and `fact_promo_sales`, with one-to-many relationships from all four dimensions to the fact table. The current model screenshot is `diagrams/star_schema_er_diagram.png`. The four `STORE_ID` values in `clean_data/dim_store.csv` are unique, and all fact rows resolve to a store key; the offline output validator passes.
+
+The PBIX contains three report pages. Two still have the generic names `Page 1` and `Page 2`. The Executive Overview line chart uses `MONTH_NO` as its category, which combines the same month number across years; use a Year-Month field or date hierarchy before interpreting it as a time trend. A visible promo-tier chart also did not match the unfiltered CSV averages during this review. Its filters, slicer state, and measure results have not been reconciled, so do not treat the dashboard figures or interactions as fully verified.
+
+The SVG diagram is aligned with the Oracle DDL and the four CSV dimensions. The Oracle fact table has a generated `FACT_ID` primary key; the CSV/Power BI fact table instead uses one row per `DAY_ID`, `PRODUCT_ID`, and `STORE_ID`.
 
 ## Oracle database
 

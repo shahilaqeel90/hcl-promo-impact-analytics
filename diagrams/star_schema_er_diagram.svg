@@ -61,16 +61,19 @@
     <rect class="fact card" x="430" y="230" width="340" height="350"/>
     <text class="table-title" x="450" y="260">FACT_PROMO_SALES</text>
     <text class="field key" x="450" y="290">FACT_ID (PK)</text>
-    <text class="field key" x="450" y="313">DAY_ID, PRODUCT_ID (FK)</text>
-    <text class="field key" x="450" y="336">STORE_ID, PRIMARY_CAMPAIGN_ID (FK)</text>
-    <text class="field" x="450" y="371">UNITS_SOLD, NET_SALES_AMT</text>
-    <text class="field" x="450" y="394">GROSS_SALES_AMT, discount amounts</text>
-    <text class="field" x="450" y="429">IS_ZERO_SALE_DAY, IS_OUTLIER_DAY</text>
-    <text class="field" x="450" y="452">ACTIVE_CAMPAIGN_CNT</text>
-    <text class="field" x="450" y="475">IS_OVERLAPPING_PROMO</text>
-    <text class="field" x="450" y="498">DISCOUNT_PCT, DISCOUNT_FLAG</text>
-    <text class="field" x="450" y="521">PROMO_TIER</text>
+    <text class="field key" x="450" y="313">DAY_ID (FK)</text>
+    <text class="field key" x="450" y="336">PRODUCT_ID (FK)</text>
+    <text class="field key" x="450" y="359">STORE_ID (FK)</text>
+    <text class="field key" x="450" y="382">PRIMARY_CAMPAIGN_ID (FK)</text>
+    <text class="field" x="450" y="415">UNITS_SOLD, NET_SALES_AMT</text>
+    <text class="field" x="450" y="438">GROSS_SALES_AMT</text>
+    <text class="field" x="450" y="461">RETAIL_DISC_AMT, COUPON_DISC_AMT</text>
+    <text class="field" x="450" y="494">IS_ZERO_SALE_DAY, IS_OUTLIER_DAY</text>
+    <text class="field" x="450" y="517">ACTIVE_CAMPAIGN_CNT, IS_OVERLAPPING_PROMO</text>
+    <text class="field" x="450" y="540">DISCOUNT_PCT, DISCOUNT_FLAG</text>
+    <text class="field" x="450" y="563">PROMO_TIER</text>
   </g>
 
-  <text class="subtitle" x="48" y="665">The `clean_data` CSV dimensions and Oracle DDL use the same four-dimension model.</text>
+  <text class="subtitle" x="48" y="665">The CSV and Oracle DDL use the same four-dimension model. Oracle adds generated FACT_ID;</text>
+  <text class="subtitle" x="48" y="687">the CSV/Power BI fact grain is one row per DAY_ID + PRODUCT_ID + STORE_ID.</text>
 </svg>
